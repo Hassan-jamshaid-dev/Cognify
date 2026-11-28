@@ -104,6 +104,11 @@ Frontend (Vercel / Vite):
 
 ## Deploy
 
+Production (current):
+
+- App: https://explainback-six.vercel.app
+- API: https://explainback-api.vercel.app (`GET /api/health`)
+
 **Frontend (Vercel)** — from `frontend/`:
 
 ```powershell
@@ -112,16 +117,12 @@ npx vercel --yes --prod
 
 Set project env `VITE_API_BASE_URL` to the API HTTPS origin, then redeploy. `vercel.json` rewrites all routes to `index.html` for React Router.
 
-**Backend (Render)** — repo includes `render.yaml` and `backend/Procfile`. After `render login`:
+**Backend (hosted FastAPI)** — currently on Vercel as project `explainback-api` (native FastAPI runtime). Set the same env names as local production. Cross-site cookies use `SameSite=None` + `Secure` when `COOKIE_SECURE=true` / `ENVIRONMENT=production`.
+
+**Render** — `render.yaml` and `backend/Procfile` are ready. Render requires a card on file even for the free plan (`need_payment_info` / HTTP 402). After billing is added and `render login`:
 
 ```powershell
-render blueprint launch
+render services create --name explainback-api --type web_service --repo https://github.com/Hassan-jamshaid-dev/Explainback --branch development --runtime python --plan free --root-directory backend --build-command "pip install -r requirements.txt" --start-command "alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port `$PORT" --health-check-path /api/health --confirm -o json
 ```
 
-Or create a Web Service with root `backend`, start command:
-
-`alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port $PORT`
-
-Set env names: `DATABASE_URL`, `JWT_SECRET`, `AI_PROVIDER`, `AI_API_KEY`, `AI_MODEL`, `AI_BASE_URL`, `ENVIRONMENT`, `COOKIE_SECURE`, `CORS_ORIGINS`.
-
-**Backend alternatives:** `fly.toml` + `backend/Dockerfile` (`flyctl auth login` then `flyctl launch` / `flyctl deploy`), or Railway with root `backend` and the same start command.
+Then point frontend `VITE_API_BASE_URL` and backend `CORS_ORIGINS` at the new hosts and redeploy.
