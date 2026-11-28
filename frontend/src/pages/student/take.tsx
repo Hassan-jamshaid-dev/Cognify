@@ -81,7 +81,7 @@ export function TakeAssignmentPage() {
   return (
     <div className="min-h-screen bg-canvas">
       <div className="mx-auto flex min-h-screen max-w-2xl flex-col px-4 py-6 sm:px-6 sm:py-10">
-        <Link to="/student/assignments" className="text-sm font-medium text-electric hover:underline">
+        <Link to="/student/assignments" className="link-brand text-sm font-medium">
           Back to assignments
         </Link>
         <p className="mt-8 text-sm text-muted">{assignment.classroom_name}</p>

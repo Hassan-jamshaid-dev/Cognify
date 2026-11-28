@@ -21,24 +21,26 @@ export function StudentHomePage() {
   if (query.isError || !query.data) return <ErrorState message={errorMessage(query.error)} onRetry={() => void query.refetch()} />
   const data = query.data
   return (
-    <div className="space-y-10">
+    <div className="space-y-8 sm:space-y-10">
       <header>
-        <h1 className="text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
+        <h1 className="text-3xl font-semibold tracking-tight text-ink sm:text-4xl sm:leading-tight">
           {greeting()}, {data.full_name}.
         </h1>
-        <p className="mt-2 text-muted">Explain an idea in your own words. Your teacher reads what you meant.</p>
+        <p className="mt-2 text-base leading-relaxed text-muted">
+          Explain an idea in your own words. Your teacher reads what you meant.
+        </p>
       </header>
       <section>
-        <div className="mb-3 flex items-center justify-between">
-          <h2 className="text-lg font-semibold">Your classrooms</h2>
-          <Link to="/student/classrooms" className="text-sm font-medium text-electric hover:underline">
+        <div className="mb-3 flex items-center justify-between gap-3">
+          <h2 className="text-lg font-semibold text-ink">Your classrooms</h2>
+          <Link to="/student/classrooms" className="link-brand text-sm font-medium">
             See all
           </Link>
         </div>
         {data.classrooms.length === 0 ? (
           <p className="text-sm text-muted">
             You have not joined a class yet.{' '}
-            <Link to="/student/classrooms" className="font-medium text-electric hover:underline">
+            <Link to="/student/classrooms" className="link-brand font-medium">
               Use a join code
             </Link>
             .
@@ -59,9 +61,9 @@ export function StudentHomePage() {
       <AssignmentBlock title="Ready for you" items={data.pending} empty="Nothing is waiting on you." />
       <AssignmentBlock title="Completed" items={data.completed} empty="Completed explanations will gather here." done />
       <section>
-        <div className="mb-3 flex items-center justify-between">
-          <h2 className="text-lg font-semibold">Worth another look</h2>
-          <Link to="/student/feedback" className="text-sm font-medium text-electric hover:underline">
+        <div className="mb-3 flex items-center justify-between gap-3">
+          <h2 className="text-lg font-semibold text-ink">Worth another look</h2>
+          <Link to="/student/feedback" className="link-brand text-sm font-medium">
             Concept feedback
           </Link>
         </div>
@@ -92,7 +94,7 @@ function AssignmentBlock({
 }) {
   return (
     <section>
-      <h2 className="mb-3 text-lg font-semibold">{title}</h2>
+      <h2 className="mb-3 text-lg font-semibold text-ink">{title}</h2>
       {items.length === 0 ? <p className="text-sm text-muted">{empty}</p> : null}
       <div className="space-y-3">
         {items.map((item) => (
@@ -110,7 +112,7 @@ function AssignmentBlock({
             </p>
             <Link
               to={done || item.status === 'completed' ? `/student/assignments/${item.assessment_id}/feedback` : `/student/assignments/${item.assessment_id}`}
-              className="mt-3 inline-block text-sm font-semibold text-electric hover:underline"
+              className="link-brand mt-3 inline-block text-sm font-semibold"
             >
               {done || item.status === 'completed' ? 'Read feedback' : item.status === 'awaiting_follow_up' ? 'Continue' : 'Start'}
             </Link>

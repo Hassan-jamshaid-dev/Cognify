@@ -34,8 +34,9 @@ function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
           onClick={onNavigate}
           className={({ isActive }) =>
             cn(
-              'flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium',
-              isActive ? 'bg-electric text-white' : 'text-white/75 hover:bg-white/10 hover:text-white',
+              'flex min-h-11 items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors duration-200',
+              'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/45 focus-visible:ring-offset-2 focus-visible:ring-offset-navy-dark',
+              isActive ? 'bg-electric text-white' : 'text-white/75 hover:bg-white/10 hover:text-white active:bg-white/15',
             )
           }
         >
@@ -70,7 +71,7 @@ function AccountBlock({ onNavigate }: { onNavigate?: () => void }) {
           onNavigate?.()
           void logout()
         }}
-        className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-white/75 hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
+        className="flex min-h-11 w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-white/75 transition-colors duration-200 hover:bg-white/10 hover:text-white active:bg-white/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/45 focus-visible:ring-offset-2 focus-visible:ring-offset-navy-dark"
       >
         <LogOut className="h-[18px] w-[18px]" aria-hidden />
         Log out
@@ -114,7 +115,7 @@ export function TeacherShell() {
           <DialogPrimitive.Content className="fixed inset-y-0 left-0 z-50 h-full w-60 focus:outline-none lg:hidden">
             <DialogPrimitive.Title className="sr-only">Navigation</DialogPrimitive.Title>
             <SidebarBody onNavigate={() => setOpen(false)} />
-            <DialogPrimitive.Close className="absolute right-3 top-5 rounded-full bg-white/10 px-3 py-2 text-sm text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50">
+            <DialogPrimitive.Close className="absolute right-3 top-5 min-h-11 rounded-full bg-white/10 px-3 py-2 text-sm text-white transition-colors duration-200 hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50">
               Close
             </DialogPrimitive.Close>
           </DialogPrimitive.Content>
@@ -128,7 +129,7 @@ export function TeacherShell() {
           </span>
           <button
             type="button"
-            className="inline-flex h-11 w-11 items-center justify-center rounded-full text-ink hover:bg-mist focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric/50"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full text-ink transition-colors duration-200 hover:bg-mist active:bg-[#dce7ff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric/50 focus-visible:ring-offset-2"
             aria-label="Open navigation"
             aria-expanded={open}
             onClick={() => setOpen(true)}
@@ -138,7 +139,7 @@ export function TeacherShell() {
         </header>
         <main className="relative min-h-screen">
           <WorkspaceWash />
-          <div className="relative mx-auto max-w-6xl px-4 py-6 sm:px-6 lg:px-10 lg:py-10">
+          <div className="relative mx-auto max-w-6xl px-4 py-5 sm:px-6 sm:py-6 lg:px-10 lg:py-10">
             <Outlet />
           </div>
         </main>

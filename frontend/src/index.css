@@ -11,8 +11,77 @@
     @apply bg-canvas font-sans text-ink;
   }
 
-  /* Default keyboard focus indicator. Components that draw their own ring opt out with focus-visible:outline-none. */
+  ::selection {
+    background-color: theme('colors.mist');
+    color: theme('colors.ink');
+  }
+
+  /* Default keyboard focus. Components with their own ring use focus-visible:outline-none. */
   :focus-visible {
+    outline: 2px solid theme('colors.electric');
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* Brand text links — inherit size/weight from the call site */
+  .link-brand {
+    @apply text-electric underline-offset-2 transition-colors duration-200;
+    @apply hover:text-[#1f56b0] hover:underline;
+    @apply focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric/50 focus-visible:ring-offset-2 focus-visible:ring-offset-canvas;
+  }
+
+  /* Clickable cards wrapped by a Link (or role=button) */
+  .interactive-card {
+    @apply transition-[border-color,box-shadow,background-color] duration-200;
+  }
+
+  .interactive-card:hover {
+    border-color: rgb(40 100 197 / 0.4);
+    box-shadow: 0 12px 32px rgba(16, 38, 74, 0.08);
+  }
+
+  .interactive-card:active {
+    border-color: rgb(40 100 197 / 0.55);
+    box-shadow: 0 6px 18px rgba(16, 38, 74, 0.06);
+  }
+
+  a:focus-visible .interactive-card {
+    outline: 2px solid theme('colors.electric');
+    outline-offset: 2px;
+  }
+
+  /* Clickable table rows */
+  .interactive-row {
+    @apply transition-colors duration-200;
+  }
+
+  .interactive-row:hover {
+    @apply bg-mist/50;
+  }
+
+  .interactive-row:focus-within {
+    @apply bg-mist/60;
+  }
+
+  /* Compact list rows / activity lines */
+  .interactive-list-item {
+    @apply -mx-2 rounded-lg px-2 py-1.5 transition-colors duration-200;
+    @apply hover:bg-mist/70 hover:text-ink;
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric/50 focus-visible:ring-offset-2 focus-visible:ring-offset-canvas;
+  }
+
+  /* Nested result tiles inside a card (mobile / narrow layouts) */
+  .result-tile {
+    @apply rounded-2xl border border-line p-4 transition-[border-color,background-color,box-shadow] duration-200;
+  }
+
+  .result-tile:hover {
+    @apply border-electric/40 bg-canvas/60;
+  }
+
+  a:focus-visible .result-tile,
+  .result-tile:focus-visible {
     outline: 2px solid theme('colors.electric');
     outline-offset: 2px;
   }

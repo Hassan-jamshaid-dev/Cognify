@@ -57,7 +57,7 @@ function AssignmentGroup({
   if (!empty && items.length === 0) return null
   return (
     <section>
-      <h2 className="mb-3 text-lg font-semibold">{title}</h2>
+      <h2 className="mb-3 text-lg font-semibold text-ink">{title}</h2>
       {items.length === 0 ? <p className="text-sm text-muted">{empty}</p> : null}
       <div className="space-y-3">
         {items.map((item) => (
@@ -78,7 +78,7 @@ function AssignmentGroup({
             ) : (
               <Link
                 to={done ? `/student/assignments/${item.assessment_id}/feedback` : `/student/assignments/${item.assessment_id}`}
-                className="mt-3 inline-flex min-h-11 items-center text-sm font-semibold text-electric hover:underline"
+                className="link-brand mt-3 inline-flex min-h-11 items-center text-sm font-semibold"
               >
                 {done ? 'Read feedback' : item.status === 'awaiting_follow_up' ? 'Continue' : 'Open'}
               </Link>

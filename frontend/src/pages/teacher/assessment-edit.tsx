@@ -325,8 +325,9 @@ export function AssessmentEditPage() {
                 type="button"
                 onClick={() => setStep(number)}
                 className={cn(
-                  'whitespace-nowrap rounded-full px-3 py-2 text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric/50',
-                  active ? 'bg-navy text-white' : 'bg-white text-muted hover:text-ink',
+                  'min-h-10 whitespace-nowrap rounded-full px-3 py-2 text-sm font-medium transition-colors duration-200',
+                  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric/50 focus-visible:ring-offset-2',
+                  active ? 'bg-navy text-white' : 'bg-white text-muted hover:bg-mist hover:text-ink',
                 )}
               >
                 {number}. {name}

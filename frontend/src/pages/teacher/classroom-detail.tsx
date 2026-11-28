@@ -189,8 +189,8 @@ export function ClassroomDetailPage() {
         ) : (
           <div className="grid gap-3">
             {room.assessments.map((assessment) => (
-              <Link key={assessment.id} to={`/teacher/assessments/${assessment.id}`} className="block">
-                <Card className="flex flex-col gap-2 hover:border-electric/40 sm:flex-row sm:items-center sm:justify-between">
+              <Link key={assessment.id} to={`/teacher/assessments/${assessment.id}`} className="block rounded-card focus-visible:outline-none">
+                <Card interactive className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
                   <div>
                     <p className="font-semibold text-ink">{assessment.title}</p>
                     <p className="text-sm text-muted">

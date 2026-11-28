@@ -34,7 +34,7 @@ export function EmptyState({
   return (
     <div className="rounded-card border border-dashed border-line bg-white px-6 py-12 text-center">
       <h2 className="text-lg font-semibold text-ink">{title}</h2>
-      {detail ? <p className="mx-auto mt-2 max-w-md text-sm text-muted">{detail}</p> : null}
+      {detail ? <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-muted">{detail}</p> : null}
       {action ? <div className="mt-5 flex justify-center">{action}</div> : null}
     </div>
   )
@@ -44,7 +44,7 @@ export function ErrorState({ message, onRetry }: { message: string; onRetry?: ()
   return (
     <div className="rounded-card border border-line bg-white px-6 py-10" role="alert">
       <h2 className="text-lg font-semibold text-ink">Something needs another look</h2>
-      <p className="mt-2 max-w-lg text-sm text-muted">{message}</p>
+      <p className="mt-2 max-w-lg text-sm leading-relaxed text-muted">{message}</p>
       {onRetry ? (
         <Button className="mt-5" variant="outline" onClick={onRetry}>
           Try again

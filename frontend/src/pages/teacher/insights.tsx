@@ -139,7 +139,7 @@ function InsightBody({ report }: { report: InsightReport }) {
                       <StatusBadge status={example.status} />
                     </div>
                     <p className="mt-1 whitespace-pre-wrap text-sm text-ink">“{example.quote}”</p>
-                    <Link to={`/teacher/submissions/${example.submission_id}`} className="text-sm font-medium text-electric hover:underline">
+                    <Link to={`/teacher/submissions/${example.submission_id}`} className="link-brand text-sm font-medium">
                       Read the evidence
                     </Link>
                   </li>
@@ -168,7 +168,7 @@ function InsightBody({ report }: { report: InsightReport }) {
                 <li key={`${pattern.key}-${example.submission_id}`} className="border-l-2 border-line pl-3">
                   <p className="text-sm font-medium">{example.student_name}</p>
                   <p className="whitespace-pre-wrap text-sm">“{example.quote}”</p>
-                  <Link to={`/teacher/submissions/${example.submission_id}`} className="text-sm font-medium text-electric hover:underline">
+                  <Link to={`/teacher/submissions/${example.submission_id}`} className="link-brand text-sm font-medium">
                     Read the evidence
                   </Link>
                 </li>

@@ -22,7 +22,10 @@ export function StudentShell() {
     <div className="min-h-screen bg-canvas text-ink">
       <header className="sticky top-0 z-20 hidden border-b border-line bg-white/85 backdrop-blur lg:block">
         <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-6">
-          <NavLink to="/student" className="flex items-center gap-2 font-semibold text-ink">
+          <NavLink
+            to="/student"
+            className="flex items-center gap-2 rounded-lg font-semibold text-ink transition-opacity duration-200 hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric/50 focus-visible:ring-offset-2"
+          >
             <BoltMark className="h-5 w-5 text-bolt" />
             ExplainBack
           </NavLink>
@@ -34,8 +37,9 @@ export function StudentShell() {
                 end={link.end}
                 className={({ isActive }) =>
                   cn(
-                    'rounded-full px-3 py-2 text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric/50',
-                    isActive ? 'bg-mist text-electric' : 'text-muted hover:text-ink',
+                    'rounded-full px-3 py-2 text-sm font-medium transition-colors duration-200',
+                    'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric/50 focus-visible:ring-offset-2',
+                    isActive ? 'bg-mist text-electric' : 'text-muted hover:bg-mist/70 hover:text-ink',
                   )
                 }
               >
@@ -46,8 +50,9 @@ export function StudentShell() {
               to="/student/feedback"
               className={({ isActive }) =>
                 cn(
-                  'rounded-full px-3 py-2 text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric/50',
-                  isActive ? 'bg-mist text-electric' : 'text-muted hover:text-ink',
+                  'rounded-full px-3 py-2 text-sm font-medium transition-colors duration-200',
+                  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric/50 focus-visible:ring-offset-2',
+                  isActive ? 'bg-mist text-electric' : 'text-muted hover:bg-mist/70 hover:text-ink',
                 )
               }
             >
@@ -59,10 +64,10 @@ export function StudentShell() {
       </header>
       <div className="relative min-h-screen">
         <WorkspaceWash />
-        <main className="relative mx-auto max-w-3xl px-4 pb-28 pt-6 sm:px-6 lg:pb-16 lg:pt-10">
+        <main className="relative mx-auto max-w-3xl px-4 pb-28 pt-5 sm:px-6 sm:pt-6 lg:pb-16 lg:pt-10">
           <div className="mb-6 flex items-center gap-2 lg:hidden">
             <BoltMark className="h-5 w-5 text-bolt" />
-            <span className="font-semibold">ExplainBack</span>
+            <span className="font-semibold text-ink">ExplainBack</span>
           </div>
           <Outlet />
         </main>
@@ -80,8 +85,9 @@ export function StudentShell() {
                 end={link.end}
                 className={({ isActive }) =>
                   cn(
-                    'flex min-h-16 flex-col items-center justify-center gap-1 text-[11px] font-medium',
-                    isActive ? 'text-electric' : 'text-muted',
+                    'flex min-h-16 flex-col items-center justify-center gap-1 text-[11px] font-medium transition-colors duration-200',
+                    'focus-visible:outline-none focus-visible:bg-mist/80 focus-visible:text-electric',
+                    isActive ? 'text-electric' : 'text-muted active:bg-mist/50',
                   )
                 }
               >

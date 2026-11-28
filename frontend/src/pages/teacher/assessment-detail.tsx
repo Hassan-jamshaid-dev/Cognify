@@ -141,7 +141,7 @@ export function AssessmentDetailPage() {
             <h2 className="text-lg font-semibold">Insight summary</h2>
             <Link
               to={`/teacher/insights?classroom=${item.classroom_id}&assessment=${item.id}`}
-              className="text-sm font-medium text-electric hover:underline"
+              className="link-brand text-sm font-medium"
             >
               Open the full insight
             </Link>
@@ -176,7 +176,7 @@ export function AssessmentDetailPage() {
                       {person.completed_at ? <p className="text-xs text-muted">{formatWhen(person.completed_at)}</p> : null}
                     </div>
                     {person.submission_id ? (
-                      <Link to={`/teacher/submissions/${person.submission_id}`} className="text-sm font-semibold text-electric hover:underline">
+                      <Link to={`/teacher/submissions/${person.submission_id}`} className="link-brand text-sm font-semibold">
                         View evidence
                       </Link>
                     ) : (

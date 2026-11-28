@@ -46,14 +46,14 @@ export function AssignmentFeedbackPage() {
       {!submission.isLoading && !feedback ? (
         <div className="rounded-card border border-line bg-white p-6">
           <p className="text-ink">Feedback appears here after your explanation is complete.</p>
-          <Link to={`/student/assignments/${id}`} className="mt-4 inline-block text-sm font-semibold text-electric hover:underline">
+          <Link to={`/student/assignments/${id}`} className="link-brand mt-4 inline-block text-sm font-semibold">
             Return to the question
           </Link>
         </div>
       ) : null}
       {feedback && !submission.isError ? <FeedbackView feedback={feedback} /> : null}
       {submission.data?.warning ? <p className="text-sm text-muted">{submission.data.warning}</p> : null}
-      <Link to="/student/assignments" className="inline-block text-sm font-medium text-electric hover:underline">
+      <Link to="/student/assignments" className="link-brand inline-block text-sm font-medium">
         All assignments
       </Link>
     </div>

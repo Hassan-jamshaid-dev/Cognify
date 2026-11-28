@@ -101,7 +101,7 @@ export function RegisterPage() {
           </form>
           <p className="mt-6 text-sm text-muted">
             Already have an account?{' '}
-            <Link to="/login" className="font-semibold text-electric hover:underline">
+            <Link to="/login" className="link-brand font-semibold">
               Sign in
             </Link>
           </p>

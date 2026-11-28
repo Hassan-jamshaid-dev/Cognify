@@ -64,7 +64,7 @@ export function EvidencePage() {
           {evidence.model_name ? ` · Model ${evidence.model_name}` : ''}
         </p>
         {evidence.warning ? <p className="rounded-2xl bg-[#FFF6E0] px-3 py-2 text-ink">{evidence.warning}</p> : null}
-        <Link to={`/teacher/assessments/${evidence.assessment_id}`} className="inline-block font-medium text-electric hover:underline">
+        <Link to={`/teacher/assessments/${evidence.assessment_id}`} className="link-brand inline-block font-medium">
           Back to the assessment
         </Link>
       </Card>

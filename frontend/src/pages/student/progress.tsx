@@ -35,7 +35,7 @@ export function ProgressPage() {
               </p>
               <Link
                 to={`/student/assignments/${item.assessment_id}/feedback`}
-                className="mt-3 inline-block text-sm font-semibold text-electric hover:underline"
+                className="link-brand mt-3 inline-block text-sm font-semibold"
               >
                 Read feedback
               </Link>
@@ -58,7 +58,7 @@ export function ProgressPage() {
       <section>
         <div className="flex items-center justify-between gap-3">
           <h2 className="text-lg font-semibold">Worth another look</h2>
-          <Link to="/student/feedback" className="text-sm font-medium text-electric hover:underline">
+          <Link to="/student/feedback" className="link-brand text-sm font-medium">
             Open concept feedback
           </Link>
         </div>

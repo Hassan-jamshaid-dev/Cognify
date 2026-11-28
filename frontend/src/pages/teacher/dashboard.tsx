@@ -90,12 +90,12 @@ export function TeacherDashboardPage() {
       <HeroBolt className="pointer-events-none absolute -right-4 -top-16 hidden h-64 w-64 sm:block" />
       <header className="relative flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
         <div className="max-w-xl">
-          <h1 className="text-3xl font-bold tracking-tight text-ink sm:text-4xl">{hello}</h1>
-          <p className="mt-2 text-lg text-muted">
+          <h1 className="text-3xl font-bold tracking-tight text-ink sm:text-4xl sm:leading-tight">{hello}</h1>
+          <p className="mt-2 text-lg leading-relaxed text-muted">
             Let&apos;s uncover what your students <span className="underline decoration-bolt decoration-2 underline-offset-4">truly</span> understand.
           </p>
         </div>
-        <Button asChild className="relative z-10 w-full sm:w-auto">
+        <Button asChild className="relative z-10 w-full shrink-0 sm:w-auto">
           <Link to="/teacher/assessments/new">
             <Plus className="h-4 w-4" />
             Create Assessment
@@ -106,10 +106,10 @@ export function TeacherDashboardPage() {
       <div className="mt-8 grid gap-6 lg:grid-cols-12">
         <Card className="lg:col-span-7">
           <div className="flex items-center gap-2">
-            <BarChart3 className="h-5 w-5 text-navy" aria-hidden />
-            <h2 className="text-lg font-semibold text-ink">Classroom Overview</h2>
+            <BarChart3 className="h-5 w-5 shrink-0 text-navy" aria-hidden />
+            <h2 className="text-lg font-semibold leading-snug text-ink">Classroom Overview</h2>
           </div>
-          {data.focus_classroom_name ? <p className="mt-1 text-sm text-muted">{data.focus_classroom_name}</p> : null}
+          {data.focus_classroom_name ? <p className="mt-1.5 text-sm text-muted">{data.focus_classroom_name}</p> : null}
           {data.evidence_total === 0 ? (
             <div className="py-8">
               <p className="text-lg font-semibold text-ink">No concept checks yet</p>
@@ -144,15 +144,15 @@ export function TeacherDashboardPage() {
 
         <Card className="relative overflow-hidden lg:col-span-5">
           <div className="flex items-center gap-2">
-            <Lightbulb className="h-5 w-5 text-bolt" aria-hidden />
-            <h2 className="text-lg font-semibold text-ink">Key Insight</h2>
+            <Lightbulb className="h-5 w-5 shrink-0 text-bolt" aria-hidden />
+            <h2 className="text-lg font-semibold leading-snug text-ink">Key Insight</h2>
           </div>
           {data.key_insight ? (
             <div className="relative z-10 mt-4 max-w-sm md:pr-32 lg:pr-0 xl:pr-28">
               <p className="text-balance text-xl font-semibold leading-snug text-ink sm:text-[1.375rem]">
                 <Headline headline={data.key_insight.headline} concept={data.key_insight.concept_name} />
               </p>
-              <p className="mt-3 text-sm leading-6 text-muted">{data.key_insight.detail}</p>
+              <p className="mt-3 text-sm leading-relaxed text-muted">{data.key_insight.detail}</p>
               <Button asChild variant="yellow" className="mt-5">
                 <Link to={insightHref(data.key_insight)}>
                   View Details
@@ -172,17 +172,17 @@ export function TeacherDashboardPage() {
       <div className="mt-6 grid gap-6 lg:grid-cols-12">
         <Card className="p-0 lg:col-span-7">
           <div className="flex items-center justify-between gap-3 px-6 pt-6">
-            <div className="flex items-center gap-2">
-              <ClipboardList className="h-5 w-5 text-navy" aria-hidden />
-              <h2 className="text-lg font-semibold text-ink">Recent Assessment Results</h2>
+            <div className="flex min-w-0 items-center gap-2">
+              <ClipboardList className="h-5 w-5 shrink-0 text-navy" aria-hidden />
+              <h2 className="text-lg font-semibold leading-snug text-ink">Recent Assessment Results</h2>
             </div>
-            <Link to="/teacher/assessments" className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-sm font-medium text-electric hover:underline">
+            <Link to="/teacher/assessments" className="link-brand inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-sm font-medium">
               View All
               <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           </div>
           {data.recent_results.length === 0 ? (
-            <p className="px-6 py-10 text-sm text-muted">Recent results will list here after an assessment gets responses.</p>
+            <p className="px-6 py-10 text-sm leading-relaxed text-muted">Recent results will list here after an assessment gets responses.</p>
           ) : (
             <>
               {/* The table needs room: beside the sidebar at lg the card is narrow, so the stacked list is used until xl. */}
@@ -198,10 +198,10 @@ export function TeacherDashboardPage() {
                   </thead>
                   <tbody>
                     {data.recent_results.map((result) => (
-                      <tr key={result.assessment_id} className="border-t border-line">
+                      <tr key={result.assessment_id} className="interactive-row border-t border-line">
                         <td className="px-6 py-4">
                           <span className="flex items-center gap-2 font-medium text-ink">
-                            <span className="h-2 w-2 rounded-full bg-electric" />
+                            <span className="h-2 w-2 shrink-0 rounded-full bg-electric" />
                             {result.title}
                           </span>
                           <span className="mt-1 block pl-4 text-xs text-muted">
@@ -217,7 +217,7 @@ export function TeacherDashboardPage() {
                         <td className="px-6 py-4">
                           <Link
                             to={`/teacher/assessments/${result.assessment_id}`}
-                            className="inline-flex items-center gap-1 font-medium text-electric hover:underline"
+                            className="link-brand inline-flex min-h-10 items-center gap-1 font-medium"
                           >
                             Review
                             <ArrowRight className="h-3.5 w-3.5" />
@@ -230,29 +230,34 @@ export function TeacherDashboardPage() {
               </div>
               <ul className="mt-4 space-y-3 px-4 pb-2 md:hidden lg:block xl:hidden">
                 {data.recent_results.map((result) => (
-                  <li key={result.assessment_id} className="rounded-2xl border border-line p-4">
-                    <p className="font-semibold text-ink">{result.title}</p>
-                    <p className="mt-1 text-sm text-muted">
-                      {result.classroom_name} · {formatWhen(result.occurred_at)}
-                    </p>
-                    <div className="mt-3 flex items-center justify-between gap-3">
-                      <span className="inline-flex rounded-full bg-mist px-3 py-1 text-xs font-medium text-ink">
-                        {gapPhrase(result.gap_count)}
-                      </span>
-                      <Link to={`/teacher/assessments/${result.assessment_id}`} className="text-sm font-semibold text-electric">
-                        Review
-                      </Link>
-                    </div>
+                  <li key={result.assessment_id}>
+                    <Link to={`/teacher/assessments/${result.assessment_id}`} className="block">
+                      <div className="result-tile">
+                        <p className="font-semibold text-ink">{result.title}</p>
+                        <p className="mt-1 text-sm text-muted">
+                          {result.classroom_name} · {formatWhen(result.occurred_at)}
+                        </p>
+                        <div className="mt-3 flex items-center justify-between gap-3">
+                          <span className="inline-flex rounded-full bg-mist px-3 py-1 text-xs font-medium text-ink">
+                            {gapPhrase(result.gap_count)}
+                          </span>
+                          <span className="inline-flex items-center gap-1 text-sm font-semibold text-electric">
+                            Review
+                            <ArrowRight className="h-3.5 w-3.5" />
+                          </span>
+                        </div>
+                      </div>
+                    </Link>
                   </li>
                 ))}
               </ul>
             </>
           )}
           {data.recent_activity.length > 0 ? (
-            <ul className="space-y-1 px-6 pb-5 pt-2 text-sm text-muted">
+            <ul className="space-y-0.5 border-t border-line px-6 pb-5 pt-3 text-sm text-muted">
               {data.recent_activity.slice(0, 3).map((item) => (
                 <li key={item.submission_id}>
-                  <Link to={`/teacher/submissions/${item.submission_id}`} className="block rounded-lg py-1 hover:text-ink">
+                  <Link to={`/teacher/submissions/${item.submission_id}`} className="interactive-list-item block">
                     <span className="text-ink">{item.student_name}</span>
                     {' · '}
                     {item.assessment_title}
@@ -269,8 +274,8 @@ export function TeacherDashboardPage() {
 
         <Card className="lg:col-span-5">
           <div className="flex items-center gap-2">
-            <GraduationCap className="h-5 w-5 text-navy" aria-hidden />
-            <h2 className="text-lg font-semibold text-ink">Student Example</h2>
+            <GraduationCap className="h-5 w-5 shrink-0 text-navy" aria-hidden />
+            <h2 className="text-lg font-semibold leading-snug text-ink">Student Example</h2>
           </div>
           {data.student_example ? (
             <div className="mt-5">
@@ -288,19 +293,19 @@ export function TeacherDashboardPage() {
                   <p className="mt-2 text-sm text-muted">{data.student_example.student_name}</p>
                 </div>
               </div>
-              <p className="mt-4 inline-flex max-w-full items-start gap-2 rounded-2xl bg-[#FFF6E0] px-3 py-1.5 text-sm text-ink">
-                <BoltMark className="mt-1 h-3.5 w-3.5 shrink-0 text-bolt" />
+              <p className="mt-4 inline-flex max-w-full items-start gap-2 rounded-2xl bg-[#FFF6E0] px-3 py-2 text-sm leading-snug text-ink">
+                <BoltMark className="mt-0.5 h-3.5 w-3.5 shrink-0 text-bolt" />
                 <span>{humanize(data.student_example.gap_label)}</span>
               </p>
               <Link
                 to={`/teacher/submissions/${data.student_example.submission_id}`}
-                className="mt-4 block text-sm font-medium text-electric hover:underline"
+                className="link-brand mt-4 inline-flex min-h-10 items-center text-sm font-medium"
               >
                 Read the evidence
               </Link>
             </div>
           ) : (
-            <p className="mt-6 text-sm leading-6 text-muted">
+            <p className="mt-6 text-sm leading-relaxed text-muted">
               When a response is missing an idea, an example will appear here for you to read.
             </p>
           )}
