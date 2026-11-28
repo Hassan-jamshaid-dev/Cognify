@@ -22,12 +22,13 @@ def _client_ip(request: Request) -> str:
 
 def _set_session(response: Response, user: User) -> None:
     settings = get_settings()
+    secure = settings.cookie_secure or settings.session_samesite == "none"
     response.set_cookie(
         key=COOKIE_NAME,
         value=create_access_token(user.id),
         httponly=True,
-        samesite="lax",
-        secure=settings.cookie_secure,
+        samesite=settings.session_samesite,
+        secure=secure,
         path="/",
         max_age=settings.jwt_ttl_days * 24 * 60 * 60,
     )
@@ -62,12 +63,13 @@ async def login(
 @router.post("/logout")
 async def logout(response: Response) -> dict[str, str]:
     settings = get_settings()
+    secure = settings.cookie_secure or settings.session_samesite == "none"
     response.delete_cookie(
         key=COOKIE_NAME,
         path="/",
         httponly=True,
-        samesite="lax",
-        secure=settings.cookie_secure,
+        samesite=settings.session_samesite,
+        secure=secure,
     )
     return {"detail": "Signed out."}
 

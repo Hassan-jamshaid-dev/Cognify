@@ -46,6 +46,15 @@ function parseDetail(body: unknown): string {
 
 const UNREACHABLE = 'ExplainBack could not be reached. Check your connection and try again.'
 
+/** Absolute API origin in production (Vercel). Empty in local dev so Vite proxies `/api`. */
+const API_BASE = (import.meta.env.VITE_API_BASE_URL as string | undefined)?.replace(/\/$/, '') ?? ''
+
+function apiUrl(path: string): string {
+  if (/^https?:\/\//i.test(path)) return path
+  const normalized = path.startsWith('/') ? path : `/${path}`
+  return `${API_BASE}${normalized}`
+}
+
 export function errorMessage(error: unknown) {
   if (error instanceof ApiError) return error.detail
   // fetch rejects with a TypeError when the network request itself fails.
@@ -61,7 +70,7 @@ export async function api<T>(path: string, options: ApiOptions = {}): Promise<T>
 
   let response: Response
   try {
-    response = await fetch(path, {
+    response = await fetch(apiUrl(path), {
       ...init,
       headers: requestHeaders,
       credentials: 'include',

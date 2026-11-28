@@ -46,7 +46,7 @@ npm install
 npm run dev
 ```
 
-The frontend calls relative `/api` paths with cookies (`credentials: "include"`). The Vite dev server proxies `/api` to `http://127.0.0.1:8001` (see `frontend/vite.config.ts`); change the proxy target there if the API runs on another port. The session cookie is `explainback_session` (HttpOnly, SameSite=Lax). Requests can also send `Authorization: Bearer` for tooling.
+The frontend calls `/api` paths with cookies (`credentials: "include"`). Locally, Vite proxies `/api` to `http://127.0.0.1:8001`. In production set `VITE_API_BASE_URL` to the absolute API origin (no trailing slash). The session cookie is `explainback_session` (HttpOnly). Production uses `SameSite=None` + `Secure` for cross-site (Vercel → API host); local keeps Lax.
 
 ## Demo accounts
 
@@ -94,5 +94,34 @@ Set these in `backend/.env`. Names only:
 - `AI_BASE_URL`
 - `AI_MODEL`
 - `AI_TIMEOUT_SECONDS`
-- `CORS_ORIGINS`
-- `COOKIE_SECURE`
+- `CORS_ORIGINS` (comma-separated origins; include the Vercel URL in production)
+- `COOKIE_SECURE` (`true` in production)
+- `COOKIE_SAMESITE` (optional override: `lax` / `strict` / `none`; production defaults to `none` when secure)
+
+Frontend (Vercel / Vite):
+
+- `VITE_API_BASE_URL` (absolute API origin in production; empty locally)
+
+## Deploy
+
+**Frontend (Vercel)** — from `frontend/`:
+
+```powershell
+npx vercel --yes --prod
+```
+
+Set project env `VITE_API_BASE_URL` to the API HTTPS origin, then redeploy. `vercel.json` rewrites all routes to `index.html` for React Router.
+
+**Backend (Render)** — repo includes `render.yaml` and `backend/Procfile`. After `render login`:
+
+```powershell
+render blueprint launch
+```
+
+Or create a Web Service with root `backend`, start command:
+
+`alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port $PORT`
+
+Set env names: `DATABASE_URL`, `JWT_SECRET`, `AI_PROVIDER`, `AI_API_KEY`, `AI_MODEL`, `AI_BASE_URL`, `ENVIRONMENT`, `COOKIE_SECURE`, `CORS_ORIGINS`.
+
+**Backend alternatives:** `fly.toml` + `backend/Dockerfile` (`flyctl auth login` then `flyctl launch` / `flyctl deploy`), or Railway with root `backend` and the same start command.

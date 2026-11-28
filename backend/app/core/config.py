@@ -12,6 +12,7 @@ class Settings(BaseSettings):
     jwt_ttl_days: int = 7
     cors_origins: str = "http://localhost:5173"
     cookie_secure: bool = False
+    cookie_samesite: str = ""
     environment: str = "development"
     ai_provider: str = "heuristic"
     ai_api_key: str = ""
@@ -22,6 +23,16 @@ class Settings(BaseSettings):
     @property
     def cors_origin_list(self) -> list[str]:
         return [origin.strip() for origin in self.cors_origins.split(",") if origin.strip()]
+
+    @property
+    def session_samesite(self) -> str:
+        """Cross-site (Vercel → Render) needs SameSite=None + Secure; local keeps Lax."""
+        explicit = self.cookie_samesite.strip().lower()
+        if explicit in {"lax", "strict", "none"}:
+            return explicit
+        if self.cookie_secure or self.environment.lower() == "production":
+            return "none"
+        return "lax"
 
 
 @lru_cache
