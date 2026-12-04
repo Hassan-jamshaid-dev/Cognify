@@ -19,7 +19,7 @@ import type { User, UserRole } from '@/types/api'
 const schema = z.object({
   full_name: z.string().trim().min(2, 'Use at least 2 characters.').max(120),
   email: z.string().trim().email('Enter a valid email.'),
-  password: z.string().min(8, 'Use at least 8 characters.').max(128),
+  password: z.string().min(8, 'Use at least 8 characters.').max(72),
   role: z.enum(['teacher', 'student']),
 })
 

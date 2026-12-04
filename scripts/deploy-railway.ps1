@@ -8,10 +8,10 @@
 #   .\scripts\deploy-railway.ps1
 # Optional:
 #   .\scripts\deploy-railway.ps1 -SkipVercel
-#   .\scripts\deploy-railway.ps1 -ProjectName explainback-api
+#   .\scripts\deploy-railway.ps1 -ProjectName cognify-api
 
 param(
-    [string]$ProjectName = "explainback-api",
+    [string]$ProjectName = "cognify-api",
     [string]$ServiceName = "api",
     [string]$FrontendOrigin = "https://frontend-psi-jet-73.vercel.app",
     # Railway injects PORT=8080 by default; domain must match the process listen port.

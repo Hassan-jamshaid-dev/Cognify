@@ -45,7 +45,7 @@ def analyze_explanation(
         feedback=feedback,
         provider="heuristic",
         prompt_version=PROMPT_VERSION,
-        model_name="explainback-evidence-heuristic",
+        model_name="cognify-evidence-heuristic",
         warning=warning,
     )
 

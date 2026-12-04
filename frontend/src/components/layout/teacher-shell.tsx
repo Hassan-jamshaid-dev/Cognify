@@ -125,7 +125,7 @@ export function TeacherShell() {
         <header className="sticky top-0 z-20 flex items-center justify-between border-b border-line bg-white/85 px-4 py-3 backdrop-blur lg:hidden">
           <span className="flex items-center gap-2 font-semibold text-ink">
             <BoltMark className="h-5 w-5 text-bolt" />
-            ExplainBack
+            Cognify
           </span>
           <button
             type="button"

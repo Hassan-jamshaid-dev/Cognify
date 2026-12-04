@@ -27,7 +27,7 @@ export function StudentShell() {
             className="flex items-center gap-2 rounded-lg font-semibold text-ink transition-opacity duration-200 hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric/50 focus-visible:ring-offset-2"
           >
             <BoltMark className="h-5 w-5 text-bolt" />
-            ExplainBack
+            Cognify
           </NavLink>
           <nav className="flex items-center gap-1" aria-label="Student">
             {links.map((link) => (
@@ -67,7 +67,7 @@ export function StudentShell() {
         <main className="relative mx-auto max-w-3xl px-4 pb-28 pt-5 sm:px-6 sm:pt-6 lg:pb-16 lg:pt-10">
           <div className="mb-6 flex items-center gap-2 lg:hidden">
             <BoltMark className="h-5 w-5 text-bolt" />
-            <span className="font-semibold text-ink">ExplainBack</span>
+            <span className="font-semibold text-ink">Cognify</span>
           </div>
           <Outlet />
         </main>

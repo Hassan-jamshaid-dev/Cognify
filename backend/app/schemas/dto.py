@@ -1,7 +1,7 @@
 from datetime import datetime
 from uuid import UUID
 
-from pydantic import BaseModel, EmailStr, Field
+from pydantic import BaseModel, EmailStr, Field, field_validator
 
 from app.models.enums import (
     AssessmentStatus,
@@ -11,6 +11,15 @@ from app.models.enums import (
     SubmissionStatus,
     UserRole,
 )
+
+# bcrypt accepts at most 72 bytes; reject longer passwords before hashing.
+PASSWORD_MAX_BYTES = 72
+
+
+def _validate_password_bytes(value: str) -> str:
+    if len(value.encode("utf-8")) > PASSWORD_MAX_BYTES:
+        raise ValueError(f"Password must be at most {PASSWORD_MAX_BYTES} bytes.")
+    return value
 
 
 class UserOut(BaseModel):
@@ -24,13 +33,23 @@ class UserOut(BaseModel):
 class RegisterIn(BaseModel):
     full_name: str = Field(min_length=2, max_length=120)
     email: EmailStr
-    password: str = Field(min_length=8, max_length=128)
+    password: str = Field(min_length=8, max_length=PASSWORD_MAX_BYTES)
     role: UserRole
+
+    @field_validator("password")
+    @classmethod
+    def password_byte_limit(cls, value: str) -> str:
+        return _validate_password_bytes(value)
 
 
 class LoginIn(BaseModel):
     email: EmailStr
-    password: str = Field(min_length=1, max_length=128)
+    password: str = Field(min_length=1, max_length=PASSWORD_MAX_BYTES)
+
+    @field_validator("password")
+    @classmethod
+    def password_byte_limit(cls, value: str) -> str:
+        return _validate_password_bytes(value)
 
 
 class ProfileIn(BaseModel):
@@ -38,8 +57,13 @@ class ProfileIn(BaseModel):
 
 
 class PasswordIn(BaseModel):
-    current_password: str = Field(min_length=1, max_length=128)
-    new_password: str = Field(min_length=8, max_length=128)
+    current_password: str = Field(min_length=1, max_length=PASSWORD_MAX_BYTES)
+    new_password: str = Field(min_length=8, max_length=PASSWORD_MAX_BYTES)
+
+    @field_validator("current_password", "new_password")
+    @classmethod
+    def password_byte_limit(cls, value: str) -> str:
+        return _validate_password_bytes(value)
 
 
 class ClassroomIn(BaseModel):

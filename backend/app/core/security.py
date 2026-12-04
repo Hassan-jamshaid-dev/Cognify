@@ -8,7 +8,9 @@ import jwt
 from app.core.config import get_settings
 from app.core.errors import AppError
 
-COOKIE_NAME = "explainback_session"
+COOKIE_NAME = "cognify_session"
+CSRF_HEADER = "x-cognify-requested-with"
+CSRF_VALUE = "cognify"
 
 
 def _hash(password: str) -> str:

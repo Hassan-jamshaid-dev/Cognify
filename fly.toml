@@ -1,8 +1,8 @@
 # Optional Fly.io deploy: from repo root after `flyctl auth login`
-#   flyctl launch --name explainback-api --region sjc --no-deploy --path backend
+#   flyctl launch --name cognify-api --region sjc --no-deploy --path backend
 # Or use this file with root set to backend via Dockerfile there.
 
-app = "explainback-api"
+app = "cognify-api"
 primary_region = "sjc"
 
 [build]

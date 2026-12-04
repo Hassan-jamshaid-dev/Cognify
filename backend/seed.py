@@ -1,9 +1,9 @@
-"""Idempotent demo data. Recreates @explainback.dev accounts through the app services."""
+"""Idempotent demo data. Recreates @cognify.dev accounts (also clears legacy @explainback.dev) through the app services."""
 
 import asyncio
 from datetime import datetime, timedelta, timezone
 
-from sqlalchemy import delete, select, update
+from sqlalchemy import delete, or_, select, update
 from sqlalchemy.orm import selectinload
 
 from app.database.session import SessionLocal
@@ -60,19 +60,23 @@ async def _statuses(db, submission_id) -> dict[str, str]:
 
 
 async def build(db) -> None:
-    await db.execute(delete(User).where(User.email.ilike("%@explainback.dev")))
+    await db.execute(
+        delete(User).where(
+            or_(User.email.ilike("%@cognify.dev"), User.email.ilike("%@explainback.dev"))
+        )
+    )
     await db.flush()
 
-    taylor = await _register(db, "taylor@explainback.dev", "Ms. Taylor", UserRole.teacher)
-    morgan = await _register(db, "morgan@explainback.dev", "Morgan Ellis", UserRole.teacher)
+    taylor = await _register(db, "taylor@cognify.dev", "Ms. Taylor", UserRole.teacher)
+    morgan = await _register(db, "morgan@cognify.dev", "Morgan Ellis", UserRole.teacher)
     students = {
-        "jordan": await _register(db, "jordan@explainback.dev", "Jordan Lee", UserRole.student),
-        "sam": await _register(db, "sam@explainback.dev", "Sam Patel", UserRole.student),
-        "riley": await _register(db, "riley@explainback.dev", "Riley Chen", UserRole.student),
-        "avery": await _register(db, "avery@explainback.dev", "Avery Brooks", UserRole.student),
-        "quinn": await _register(db, "quinn@explainback.dev", "Quinn Diaz", UserRole.student),
-        "casey": await _register(db, "casey@explainback.dev", "Casey Nguyen", UserRole.student),
-        "drew": await _register(db, "drew@explainback.dev", "Drew Alvarez", UserRole.student),
+        "jordan": await _register(db, "jordan@cognify.dev", "Jordan Lee", UserRole.student),
+        "sam": await _register(db, "sam@cognify.dev", "Sam Patel", UserRole.student),
+        "riley": await _register(db, "riley@cognify.dev", "Riley Chen", UserRole.student),
+        "avery": await _register(db, "avery@cognify.dev", "Avery Brooks", UserRole.student),
+        "quinn": await _register(db, "quinn@cognify.dev", "Quinn Diaz", UserRole.student),
+        "casey": await _register(db, "casey@cognify.dev", "Casey Nguyen", UserRole.student),
+        "drew": await _register(db, "drew@cognify.dev", "Drew Alvarez", UserRole.student),
     }
 
     physics = await classroom_service.create_classroom(
@@ -205,8 +209,8 @@ async def build(db) -> None:
         )
 
     print("Seeded demo accounts (is_demo):")
-    print("  taylor@explainback.dev  Ms. Taylor")
-    print("  morgan@explainback.dev  Morgan Ellis")
+    print("  taylor@cognify.dev  Ms. Taylor")
+    print("  morgan@cognify.dev  Morgan Ellis")
     for key, user in students.items():
         print(f"  {user.email}  {user.full_name}")
     print("Join codes: N1LAW2 (Period 2 Physics), P4SCI1 (Period 4 Science), BIOL2A (Biology 1)")

@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: explainback-api
+    name: cognify-api
     runtime: python
     plan: free
     rootDir: backend

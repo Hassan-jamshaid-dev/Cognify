@@ -16,8 +16,8 @@ const nameSchema = z.object({
 })
 
 const passwordSchema = z.object({
-  current_password: z.string().min(1, 'Enter your current password.').max(128),
-  new_password: z.string().min(8, 'Use at least 8 characters.').max(128),
+  current_password: z.string().min(1, 'Enter your current password.').max(72),
+  new_password: z.string().min(8, 'Use at least 8 characters.').max(72),
 })
 
 type NameValues = z.infer<typeof nameSchema>

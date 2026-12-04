@@ -85,13 +85,13 @@ export function AssessmentEditPage() {
   const questions = useFieldArray({ control: modelForm.control, name: 'questions' })
 
   useEffect(() => {
-    const raw = sessionStorage.getItem(`explainback:generator:${id}`)
+    const raw = sessionStorage.getItem(`cognify:generator:${id}`)
     if (!raw) return
     try {
       const parsed = JSON.parse(raw) as { warning?: string; provider?: string }
       setNotice({ warning: parsed.warning ?? '', provider: parsed.provider ?? '' })
     } catch {
-      sessionStorage.removeItem(`explainback:generator:${id}`)
+      sessionStorage.removeItem(`cognify:generator:${id}`)
     }
   }, [id])
 
@@ -141,7 +141,7 @@ export function AssessmentEditPage() {
       const next = { warning: result.warning ?? '', provider: result.provider ?? '' }
       setNotice(next)
       try {
-        sessionStorage.setItem(`explainback:generator:${id}`, JSON.stringify(next))
+        sessionStorage.setItem(`cognify:generator:${id}`, JSON.stringify(next))
       } catch {
         // The warning still shows for this visit if storage is blocked.
       }

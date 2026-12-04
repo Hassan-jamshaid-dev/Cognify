@@ -17,7 +17,7 @@ import type { User } from '@/types/api'
 
 const schema = z.object({
   email: z.string().trim().email('Enter a valid email.'),
-  password: z.string().min(1, 'Enter your password.').max(128),
+  password: z.string().min(1, 'Enter your password.').max(72),
 })
 
 type Values = z.infer<typeof schema>

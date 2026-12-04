@@ -132,7 +132,7 @@ export function InfoFields({
         <Field label="Due date" htmlFor="due_date" error={errors.due_date?.message} hint="Optional. Leave blank if there is no due date.">
           <Input id="due_date" type="datetime-local" {...form.register('due_date')} />
         </Field>
-        <Field label="Follow-up questions" htmlFor="max_follow_ups" error={errors.max_follow_ups?.message} hint="How many times ExplainBack may ask a student to say more. 0 to 3.">
+        <Field label="Follow-up questions" htmlFor="max_follow_ups" error={errors.max_follow_ups?.message} hint="How many times Cognify may ask a student to say more. 0 to 3.">
           <Select id="max_follow_ups" {...form.register('max_follow_ups')}>
             <option value="0">0</option>
             <option value="1">1</option>

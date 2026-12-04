@@ -105,7 +105,7 @@ export function ClassroomsPage() {
         <DialogContent>
           <DialogHeader>
             <DialogTitle>New classroom</DialogTitle>
-            <DialogDescription>Students join with the code ExplainBack creates for this room.</DialogDescription>
+            <DialogDescription>Students join with the code Cognify creates for this room.</DialogDescription>
           </DialogHeader>
           <form className="space-y-4" onSubmit={form.handleSubmit((values) => create.mutate(values))}>
             <Field label="Name" htmlFor="room-name" error={form.formState.errors.name?.message}>

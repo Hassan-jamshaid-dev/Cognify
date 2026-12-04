@@ -16,7 +16,7 @@ async def _register(client, *, name: str, email: str, role: str) -> tuple[dict, 
         json={"full_name": name, "email": email, "password": PASSWORD, "role": role},
     )
     assert response.status_code == 200, response.text
-    token = client.cookies.get("explainback_session")
+    token = client.cookies.get("cognify_session")
     assert token
     client.cookies.clear()
     return response.json(), token
@@ -46,10 +46,14 @@ async def test_teacher_and_student_loop(client):
     logged_in = await client.post("/api/auth/login", json={"email": teacher_email, "password": PASSWORD})
     assert logged_in.status_code == 200
     assert logged_in.json()["email"] == teacher_email
-    teacher_token = client.cookies.get("explainback_session")
+    teacher_token = client.cookies.get("cognify_session")
     me = await client.get("/api/auth/me")
     assert me.status_code == 200
-    renamed = await client.patch("/api/auth/me", json={"full_name": "Taylor Renamed"})
+    renamed = await client.patch(
+        "/api/auth/me",
+        headers={"X-Cognify-Requested-With": "cognify"},
+        json={"full_name": "Taylor Renamed"},
+    )
     assert renamed.status_code == 200
     assert renamed.json()["full_name"] == "Taylor Renamed"
     client.cookies.clear()
@@ -221,14 +225,34 @@ async def test_teacher_and_student_loop(client):
     client.cookies.clear()
     again = await client.post("/api/auth/login", json={"email": teacher_email, "password": PASSWORD})
     assert again.status_code == 200
-    assert client.cookies.get("explainback_session")
+    assert client.cookies.get("cognify_session")
     still = await client.get("/api/auth/me")
     assert still.status_code == 200
-    signed_out = await client.post("/api/auth/logout")
+    blocked_logout = await client.post("/api/auth/logout")
+    assert blocked_logout.status_code == 403
+    signed_out = await client.post("/api/auth/logout", headers={"X-Cognify-Requested-With": "cognify"})
     assert signed_out.status_code == 200
-    assert "explainback_session" not in client.cookies
+    assert "cognify_session" not in client.cookies
     after = await client.get("/api/auth/me")
     assert after.status_code == 401
+
+    too_long = await client.post(
+        "/api/auth/register",
+        json={
+            "full_name": "Long Password",
+            "email": f"long-{tag}@test.example.com",
+            "password": "x" * 73,
+            "role": "student",
+        },
+    )
+    assert too_long.status_code == 422
+
+    foreign_review = await client.post(
+        f"/api/evaluations/{target['id']}/review",
+        headers=_auth(other_token),
+        json={"corrected_status": "demonstrated", "note": "Should not work."},
+    )
+    assert foreign_review.status_code == 404
 
     assert student["email"] == student_email
     assert outsider["email"] == outsider_email

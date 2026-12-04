@@ -13,7 +13,7 @@ export function Wordmark({ light = false, stacked = false }: { light?: boolean; 
   return (
     <span className={cn('flex', stacked ? 'flex-col items-start gap-1.5' : 'items-center gap-2')}>
       <BoltMark className={cn('text-bolt', stacked ? 'h-9 w-9' : 'h-6 w-6')} />
-      <span className={cn('text-lg font-semibold tracking-tight', light ? 'text-white' : 'text-ink')}>ExplainBack</span>
+      <span className={cn('text-lg font-semibold tracking-tight', light ? 'text-white' : 'text-ink')}>Cognify</span>
     </span>
   )
 }

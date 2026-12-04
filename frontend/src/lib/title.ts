@@ -2,6 +2,6 @@ import { useEffect } from 'react'
 
 export function useDocumentTitle(title: string) {
   useEffect(() => {
-    document.title = title === 'ExplainBack' ? title : `${title} · ExplainBack`
+    document.title = title === 'Cognify' ? title : `${title} · Cognify`
   }, [title])
 }

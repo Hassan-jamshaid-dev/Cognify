@@ -44,10 +44,14 @@ function parseDetail(body: unknown): string {
   return 'Something went wrong.'
 }
 
-const UNREACHABLE = 'ExplainBack could not be reached. Check your connection and try again.'
+const UNREACHABLE = 'Cognify could not be reached. Check your connection and try again.'
 
 /** Absolute API origin in production (Vercel). Empty in local dev so Vite proxies `/api`. */
 const API_BASE = (import.meta.env.VITE_API_BASE_URL as string | undefined)?.replace(/\/$/, '') ?? ''
+
+/** Custom header required on cookie-authenticated mutating requests (CSRF defense). */
+const CSRF_HEADER = 'X-Cognify-Requested-With'
+const CSRF_VALUE = 'cognify'
 
 function apiUrl(path: string): string {
   if (/^https?:\/\//i.test(path)) return path
@@ -67,6 +71,7 @@ export async function api<T>(path: string, options: ApiOptions = {}): Promise<T>
   const { json, skipAuthRedirect, headers, ...init } = options
   const requestHeaders = new Headers(headers)
   if (json !== undefined) requestHeaders.set('Content-Type', 'application/json')
+  requestHeaders.set(CSRF_HEADER, CSRF_VALUE)
 
   let response: Response
   try {
