@@ -322,7 +322,7 @@ Production env (set in Vercel, not in git):
 - Frontend: `VITE_API_BASE_URL=https://cognify-api-hassan-5f3e.vercel.app`
 - Backend: `CORS_ORIGINS` includes the frontend origin; `COOKIE_SECURE=true`; `ENVIRONMENT=production`
 
-Short names like `cognify-app.vercel.app` / `cognify-api.vercel.app` are already taken on Vercel’s global namespace; this account uses the team-scoped hostnames above. Legacy `explainback-*.vercel.app` aliases may still resolve to the same deployments.
+Short names like `cognify-app.vercel.app` / `cognify-api.vercel.app` are already taken on Vercel’s global namespace; this account uses the team-scoped hostnames above.
 
 ---
 
