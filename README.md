@@ -306,13 +306,29 @@ Planned (not implemented):
 - Additional subject packs beyond the Newton’s First Law demo (for example algebraic reasoning tasks)
 - Distributed rate limiting for multi-instance deployments
 - Formal open-source license selection
-- Production Cognify-branded hosting (historical ExplainBack deploy hosts are not claimed as Cognify)
+---
+
+## Deployment
+
+Source of truth: [Hassan-jamshaid-dev/Cognify](https://github.com/Hassan-jamshaid-dev/Cognify) (default branch `development`).
+
+| Surface | URL |
+| --- | --- |
+| Frontend (Vercel `cognify-app`) | https://cognify-app-hassan-5f3e.vercel.app |
+| API (Vercel `cognify-api`) | https://cognify-api-hassan-5f3e.vercel.app |
+
+Production env (set in Vercel, not in git):
+
+- Frontend: `VITE_API_BASE_URL=https://cognify-api-hassan-5f3e.vercel.app`
+- Backend: `CORS_ORIGINS` includes the frontend origin; `COOKIE_SECURE=true`; `ENVIRONMENT=production`
+
+Short names like `cognify-app.vercel.app` / `cognify-api.vercel.app` are already taken on Vercel’s global namespace; this account uses the team-scoped hostnames above. Legacy `explainback-*.vercel.app` aliases may still resolve to the same deployments.
 
 ---
 
 ## Contribution
 
-Issues and pull requests are welcome once a public repository is published. Keep changes focused, avoid committing secrets, and run `pytest` plus `npm run build` before opening a PR.
+Issues and pull requests are welcome. Keep changes focused, avoid committing secrets, and run `pytest` plus `npm run build` before opening a PR.
 
 ## License
 
